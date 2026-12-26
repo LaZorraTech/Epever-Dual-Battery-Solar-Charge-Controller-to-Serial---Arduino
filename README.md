@@ -64,6 +64,8 @@ Once a second the program sends the two-byte request `AA 55`. The controller rep
 
 ## Credits and license
 
+This project is released under the [MIT license](LICENSE), Copyright 2026 LaZorraTech. The included EPIPDB library has its own copyright and MIT license:
+
 The controller protocol is handled by the [EPIPDB library](https://github.com/crathje/EPIPDB) by **Claas Anders Rathje**, Copyright 2019, used under the MIT license. Its license is in [lib/EPIPDB/LICENSE](lib/EPIPDB/LICENSE) and at the top of its source files.
 
 Changes made to the copy here:
