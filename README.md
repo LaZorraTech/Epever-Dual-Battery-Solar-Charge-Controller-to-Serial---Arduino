@@ -27,17 +27,24 @@ If the controller does not answer, it prints `No data from controller (N bytes r
 
 The RJ45 port is **5 V serial at 9600 baud. It is not RS485 or Modbus**, and the ESP32 is a 3.3 V device, so use the level shifter on both data lines.
 
-| Controller RJ45 | Level shifter | ESP32-S3 |
-|---|---|---|
-| Pin 4 (controller TX) | HV1 / LV1 | GPIO4 (RX) |
-| Pin 3 (controller RX) | HV2 / LV2 | GPIO5 (TX) |
-| Pin 1 or 2 (ground) | GND | GND |
-| | LV | 3.3 V |
-| | HV | 5 V |
+| Controller RJ45 | T568B wire color | Level shifter | ESP32-S3 |
+|---|---|---|---|
+| Pin 5 (controller TX) | White/blue | HV1 / LV1 | GPIO4 (RX) |
+| Pin 6 (controller RX) | Green | HV2 / LV2 | GPIO5 (TX) |
+| Pin 7 or 8 (ground) | White/brown or brown | GND | GND |
+| | | LV | 3.3 V |
+| | | HV | 5 V |
 
-**Check the pins with a multimeter before connecting anything.** RJ45 pins can be counted from either end. The numbers above are the reverse of the ones in the EPIPDB library's documentation, where the same wires are 5 (TX), 6 (RX), and 7 and 8 (ground).
+**Pins 1 and 3 carried about 11 V on the controller this was written for. Leave pins 1 to 4 unconnected.**
 
-**Pins 6 and 8 in this numbering carried about 11 V on the controller this was written for. Leave them unconnected.**
+### Finding pin 1
+
+These are the standard RJ45 pin numbers, as used in the EPIPDB library's pinout:
+
+- **Socket:** look into it with the clip notch at the bottom. Pin 1 is on the left.
+- **Plug:** hold it with the clip facing away from you and the cable pointing down. Pin 1 is on the left.
+
+It is easy to count from the wrong end, which puts battery voltage where you expect a data line. **Check with a multimeter before connecting anything:** pins 7 and 8 should have continuity to the controller's ground, and pin 1 should read about 1 V below battery voltage. The wire colors only apply to a cable wired to T568B at both ends.
 
 To use other GPIO pins, change `RX_PIN` and `TX_PIN` at the top of `src/main.cpp`.
 

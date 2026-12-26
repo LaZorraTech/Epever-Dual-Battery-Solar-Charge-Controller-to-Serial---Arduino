@@ -3,12 +3,12 @@
 //
 // The controller's RJ45 port is 5V serial, 9600 baud (not Modbus), so both
 // data lines go through a 3.3V <-> 5V level shifter (LV = 3.3V, HV = 5V).
-// RJ45 pins as measured on this controller (the reverse of the EPIPDB
-// library's numbering):
-//   pin 4 (controller TX) -> HV1 / LV1 -> GPIO4
-//   pin 3 (controller RX) <- HV2 / LV2 <- GPIO5
-//   pin 1 or 2 (GND)      -> GND, shared with the level shifter
-//   pins 6 and 8 carry battery voltage: leave unconnected
+// RJ45 pins, standard numbering (looking into the socket with the clip notch
+// at the bottom, pin 1 is on the left):
+//   pin 5 (controller TX) -> HV1 / LV1 -> GPIO4
+//   pin 6 (controller RX) <- HV2 / LV2 <- GPIO5
+//   pin 7 or 8 (GND)      -> GND, shared with the level shifter
+//   pins 1 and 3 carry about battery voltage: leave pins 1 to 4 unconnected
 
 #include <Arduino.h>
 #include <EPIPDB.h>
